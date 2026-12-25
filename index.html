@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DM2GO | Truck dispatch software: know what a load pays before you say yes</title>
+<meta name="description" content="Truck dispatch software for independent dispatchers, dispatch companies and small carriers. Check rate per mile, deadhead and fuel before you book, then run the load to settlement. 7 days free.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071520">
+<link rel="icon" href="assets/img/favicon-blue.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700&display=swap">
+<link rel="preload" as="image" href="assets/photo/poster.webp" media="(min-aspect-ratio: 20/21)" fetchpriority="high"><link rel="preload" as="image" href="assets/photo/poster-m.webp" media="(max-aspect-ratio: 20/21)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/world.js"><link rel="modulepreload" href="js/later.js"><link rel="modulepreload" href="js/desk.js"><link rel="modulepreload" href="js/scenes.js"><link rel="modulepreload" href="js/scroll.js"><link rel="modulepreload" href="js/track.js">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ne" viewBox="0 0 12 12"><path d="M2 10 10 2M3.500 2H10v6.500" fill="none" stroke="currentColor" stroke-width="1.800"/></symbol></svg>
+
+<!-- One truck, one load. The pictures are decorative: everything they say is written below. -->
+<div class="world" aria-hidden="true"><canvas id="world"></canvas><i class="shade"></i></div>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="DM2GO, back to the start">DM2GO</a>
+  <nav aria-label="Page"><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <a class="login" href="https://dm2gonow.com/user/login" data-track="login">Log in</a>
+  <a class="btn-ghost" href="https://dm2gonow.com/user/register" data-cta data-track="trial_start" data-loc="header">Start free trial<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a>
+</header>
+
+<main id="top">
+  <section class="stop" data-stage="Empty">
+    <div class="copy">
+      <p class="tag" data-far="1.5">Truck dispatch software</p>
+      <h1 data-far="1">Before you<br>say yes<i>.</i></h1>
+      <p class="say" data-far="1.35">Know what the load pays, empty miles and fuel included. Then run it to settlement in one place.</p>
+      <p class="act" data-far="1.7"><a class="btn" href="https://dm2gonow.com/user/register" data-cta data-track="trial_start" data-loc="hero">Start free trial<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a><span>7 days free, then from $59 a month</span></p>
+    </div>
+  </section>
+  <section class="stop" data-stage="Start Search">
+    <div class="copy">
+      <p class="tag" data-far="1.5"><b>1</b>Start Search</p>
+      <h2 data-far="1">The truck<br>is empty<i>.</i></h2>
+      <p class="say" data-far="1.35">Pick it and the driver, the trailer, the weight limit and the carrier are already on the sheet.</p>
+    </div>
+  </section>
+  <section class="stop" data-stage="Booking">
+    <div class="copy">
+      <p class="tag" data-far="1.5"><b>2</b>Booking</p>
+      <h2 data-far="1">What does it<br>really pay<i>?</i></h2>
+      <p class="say" data-far="1.35">The broker says $3,900. Move your number and read it on the road, empty miles included.</p>
+      <div class="bid" data-far="1.6"><p><label for="bid">Your rate</label><output id="bid-v" for="bid">$4,300</output></p><input type="range" id="bid" min="3000" max="5200" step="25" value="4300">
+        <p class="left" id="bid-d" aria-live="polite">$400 over the offer. About $3,376 left after fuel.</p><p class="fine">1,197 miles, 44 of them empty. Fuel is an estimate at 6.5 MPG and $5.015 diesel, and what's left isn't profit.</p></div>
+    </div>
+  </section>
+  <section class="stop" data-stage="Confirmed">
+    <div class="copy">
+      <p class="tag" data-far="1.5"><b>3</b>Confirmed</p>
+      <h2 data-far="1">Type it<br>zero times<i>.</i></h2>
+      <p class="say" data-far="1.35">Drop in the rate con. DM2GO reads it and fills in the load. You check it and save.</p>
+      <div class="extract" id="extract" data-far="1.7">
+        <div class="pdf" id="pdf" aria-label="Sample rate confirmation"><i class="scan" aria-hidden="true"></i>
+          <p class="pdf-h"><b>RATE CONFIRMATION</b><span>Demo Broker Alpha</span></p>
+          <p>Load # <mark data-f="id">Demo 002</mark></p><p>Rate, all in <mark data-f="rate">$4,300.00</mark></p>
+          <p class="pdf-s">Stop 1, pickup</p><p><mark data-f="ship">Franklin, KY 42134</mark><br>02/18, 08:00 to 12:00</p>
+          <p class="pdf-s">Stop 2, delivery</p><p><mark data-f="recv">Golden, CO 80401</mark><br>02/20, 07:00 appt.</p>
+          <p class="pdf-s">Freight</p><p><mark data-f="com">Packaged goods</mark>, 24 pallets<br><mark data-f="wt">38,400 lb</mark></p>
+        </div>
+        <div class="form" aria-label="The load form in DM2GO">
+          <p class="form-h"><b>Load</b><span id="x-msg" role="status">Rate con received</span></p>
+          <dl><div><dt>Load ID</dt><dd data-t="id">Demo 002</dd></div><div><dt>Rate</dt><dd data-t="rate">$4,300</dd></div><div><dt>Shipper</dt><dd data-t="ship">Franklin, KY</dd></div><div><dt>Receiver</dt><dd data-t="recv">Golden, CO</dd></div><div><dt>Commodity</dt><dd data-t="com">Packaged goods</dd></div><div><dt>Weight</dt><dd data-t="wt">38,400 lb</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stop" data-stage="Delivered">
+    <div class="copy">
+      <p class="tag" data-far="1.5"><b>4</b>Delivered</p>
+      <h2 data-far="1">Now get<br>it paid<i>.</i></h2>
+      <p class="say" data-far="1.35">BOL, POD, factoring and settlement stay on the load until the money's in.</p>
+      <ul class="slips" id="slips" data-far="1.7"><li><b>BOL</b><span>On file</span></li><li><b>POD</b><span>On file</span></li><li><b>Factoring</b><span>Sent</span></li><li class="paid"><b>Settled</b><span id="s-pay">$4,300</span></li></ul>
+    </div>
+  </section>
+  <section class="stop" data-stage="All trucks">
+    <div class="copy">
+      <p class="tag" data-far="1.5">Your whole board</p>
+      <h2 data-far="1">Every truck,<br>one list<i>.</i></h2>
+      <p class="say" data-far="1.35">Who's empty, who's rolling and whose paperwork is missing. You stop asking around to find out.</p>
+    </div>
+    <ul class="pins" id="pins">
+      <li data-at="1236,1560" data-to="-9.5,15" data-m="4,70"><b>Driver Demo Four</b><span class="k0">Empty, needs a load</span></li>
+      <li data-at="1512,1600" data-to="-6.5,22" data-m="4,77"><b>Driver Demo Two</b><span class="k1">Counter at $1,800</span></li>
+      <li data-at="1806,1650" data-to="2.5,17" data-m="50,70"><b>Driver Demo Three</b><span class="k2">Rolling to Golden</span></li>
+      <li data-at="2290,1530" data-mat="1655,1625" data-to="5,-15" data-m="50,77"><b>Driver Demo One</b><span class="k3">POD missing</span></li>
+    </ul>
+  </section>
+  <section class="stop" data-stage="Paid">
+    <div class="copy">
+      <p class="tag" data-far="1.5">1,197 miles later</p>
+      <h2 data-far="1">Now<br>say yes<i>.</i></h2>
+      <p class="say" data-far="1.35">Run your next load in DM2GO, from the first offer to the settlement.</p>
+      <p class="act" data-far="1.7"><a class="btn" href="https://dm2gonow.com/user/register" data-cta data-track="trial_start" data-loc="frame">Start free trial<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a><span>7 days free, then from $59 a month</span></p>
+    </div>
+  </section>
+  <section class="stop" data-stage="Paid">
+    <div class="copy full ring-copy">
+      <h2 data-far="1">The whole desk rides along<i>.</i></h2>
+    </div>
+    <div class="ring" id="ring" role="group" aria-roledescription="carousel" aria-label="What else is in DM2GO">
+      <div class="drum" id="drum">
+        <article class="card" data-card="0"><img data-src="assets/photo/card-rest.webp" alt="" width="600" height="800" decoding="async" fetchpriority="low"><div><h3>Load math</h3><p class="fact"><b id="r-pm">$3.59</b> a mile</p><p>Empty miles, loaded miles, drive time and fuel, worked out from the cities you type.</p></div></article>
+        <article class="card" data-card="1"><img data-src="assets/photo/card-aisle.webp" alt="" width="600" height="800" decoding="async" fetchpriority="low"><div><h3>Paperwork</h3><p class="fact"><b>3 of 3</b> on file</p><p>The rate con, the BOL and the POD stay on the load they belong to.</p></div></article>
+        <article class="card" data-card="2"><img data-src="assets/photo/card-dusk.webp" alt="" width="600" height="800" decoding="async" fetchpriority="low"><div><h3>Carriers</h3><p class="fact"><b>Typed once</b></p><p>Its trucks, drivers, trailer specs and documents come along on every load after that.</p></div></article>
+        <article class="card" data-card="3"><img data-src="assets/photo/card-seat.webp" alt="" width="600" height="800" decoding="async" fetchpriority="low"><div><h3>Drivers and brokers</h3><p class="fact"><b>1 click</b> to copy</p><p>One button writes the load up for the driver. The other writes it for the broker.</p></div></article>
+        <article class="card" data-card="4"><img data-src="assets/photo/card-yard.webp" alt="" width="600" height="800" decoding="async" fetchpriority="low"><div><h3>Load history</h3><p class="fact"><b>Jan 22</b> $4,050</p><p>What did that lane pay in January? Search it by city, driver, broker or load ID.</p></div></article>
+        <article class="card" data-card="5"><img data-src="assets/photo/card-dock.webp" alt="" width="600" height="800" decoding="async" fetchpriority="low"><div><h3>Money</h3><p class="fact"><b id="r-cut">$215</b> yours at 5%</p><p>Pending and settled loads, and your commission on each one, without a second spreadsheet.</p></div></article>
+      </div>
+      <p class="turn"><button type="button" data-turn="-1" aria-label="Previous card"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 4 6.500 10l6 6"/></svg></button><button type="button" data-turn="1" aria-label="Next card"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button></p>
+    </div>
+  </section>
+  <section class="stop" id="pricing" data-stage="Paid">
+    <div class="copy full price">
+      <div class="fleet" data-far="1">
+        <h2>You run <br><output id="p-n">3</output> <span id="p-w">trucks</span><i>.</i></h2>
+        <div class="lot" id="lot" aria-hidden="true"></div>
+        <input type="range" id="trucks" min="1" max="10" step="1" value="3" aria-label="Number of trucks" aria-describedby="who">
+        <p class="who" id="who" aria-live="polite"></p>
+      </div>
+      <div class="plans" data-far="1.35">
+        <div class="billing" role="group" aria-label="Billing period"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly, two months free</button></div>
+        <article class="plan" data-plan="starter"><h3>Starter</h3><p class="for">Up to three trucks</p><p class="amt"><b>$59</b><span>a month</span></p><p class="per"></p><a class="btn" href="https://dm2gonow.com/user/register" data-cta data-track="trial_start" data-loc="pricing_starter">Try it free for 7 days<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></article>
+        <article class="plan" data-plan="pro"><h3>Pro</h3><p class="for">Four trucks and up</p><p class="amt"><b>$99</b><span>a month</span></p><p class="per"></p><a class="btn" href="https://dm2gonow.com/user/register" data-cta data-track="trial_start" data-loc="pricing_pro">Try it free for 7 days<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></article>
+        <p class="roi"><b id="roi">$1,180</b> <span id="roi-t"></span></p>
+      </div>
+    </div>
+  </section>
+  <section class="stop" id="questions" data-stage="Paid">
+    <div class="copy full answers">
+      <div class="ask" data-far="1">
+        <h2>Straight <br>answers<i>.</i></h2>
+        <ol id="index"><li><button type="button" data-q="0">What DM2GO is, and what it isn't</button></li><li><button type="button" data-q="1">I already run on spreadsheets and WhatsApp. Why pay?</button></li><li><button type="button" data-q="2">Is it a load board?</button></li><li><button type="button" data-q="3">How accurate is the fuel number?</button></li><li><button type="button" data-q="4">Does the AI book loads or send messages for me?</button></li><li><button type="button" data-q="5">I'm new to dispatching. Is this too much?</button></li><li><button type="button" data-q="6">How does the trial work?</button></li><li><button type="button" data-q="7">What if I add a fourth truck?</button></li></ol>
+        <a class="tube" href="https://www.youtube.com/@DM2GOApp" target="_blank" rel="noopener" data-track="youtube"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.500" fill="#f03"/><path d="m11.300 5.800 7.300 4.200-7.300 4.200z" fill="#fff"/></svg><span><b>Watch it work first</b>Step by step, on our YouTube channel.</span></a>
+      </div>
+      <div class="signs" id="signs" data-far="1.35">
+        <article class="sign on"><h3>What DM2GO is, and what it isn't</h3><table>
+          <thead><tr><th scope="col">DM2GO is</th><th scope="col">DM2GO isn't</th></tr></thead>
+          <tbody><tr><td>The software you dispatch with</td><td>A dispatch service</td></tr><tr><td>Where you price an offer</td><td>A load board</td></tr><tr><td>Factoring and payment status</td><td>A factoring company</td></tr><tr><td>Commission and settlement tracking</td><td>Full accounting</td></tr><tr><td>Road miles, stops and drive time</td><td>Truck navigation or HOS planning</td></tr></tbody>
+        </table></article>
+        <article class="sign"><h3>I already run on spreadsheets and WhatsApp. Why pay?</h3><p>Because the load lives in all of them and none of them talk. In DM2GO the city you typed to get the miles is the same city on the broker's summary, the driver's text, the invoice and next year's search.</p></article>
+        <article class="sign"><h3>Is it a load board?</h3><p>No. Keep finding freight wherever you find it today. DM2GO starts working when you have an offer in front of you.</p></article>
+        <article class="sign"><h3>How accurate is the fuel number?</h3><p>It's an estimate: total miles, divided by the MPG you set for that truck, times the weekly diesel price for the pickup's region from the U.S. Energy Information Administration. If a truck has no MPG set, DM2GO doesn't guess. Rate after fuel isn't profit.</p></article>
+        <article class="sign"><h3>Does the AI book loads or send messages for me?</h3><p>No. It reads your rate confirmation, fills in the form and writes the driver's summary. You review it, you save it and you send it.</p></article>
+        <article class="sign"><h3>I'm new to dispatching. Is this too much?</h3><p>The four stages are the job in order, and each one shows what's still missing. Experienced dispatchers use the same screen.</p></article>
+        <article class="sign"><h3>How does the trial work?</h3><p>Create an account, pick a plan and use DM2GO free for seven days. Checkout is handled by Stripe. Starter is $59 a month, Pro is $99.</p></article>
+        <article class="sign"><h3>What if I add a fourth truck?</h3><p>Starter covers up to three. From the fourth, you're on Pro.</p></article>
+        <button type="button" class="btn-ghost next" id="q-next">Next question</button>
+      </div>
+    </div>
+  </section>
+  <section class="stop" data-stage="Paid">
+    <div class="copy">
+      <p class="tag" data-far="1.5"><span id="fin">3 trucks, Starter, $59 a month</span></p>
+      <h2 data-far="1">The next one<br>is calling<i>.</i></h2>
+      <p class="say" data-far="1.35">Set up DM2GO before you pick up, and know what it pays before you say yes.</p>
+      <p class="act" data-far="1.7"><a class="btn" href="https://dm2gonow.com/user/register" data-cta data-track="trial_start" data-loc="finale">Start my 7-day free trial<svg class="ne" aria-hidden="true"><use href="#ne"/></svg></a></p>
+    </div>
+  </section>
+</main>
+
+<div class="hud" id="hud" aria-hidden="true">
+  <p><span>Miles</span><b id="h-miles">0</b></p>
+  <p><span>Stage</span><b id="h-stage">Empty</b></p>
+  <p><span>Per mile</span><b id="h-pay">&ndash;</b></p>
+  <svg viewBox="0 0 300 60"><path class="way" d="M4 50C40 50 62 30 96 26s62 22 104 16 58-30 96-34"/><path class="done" id="h-way" pathLength="1" d="M4 50C40 50 62 30 96 26s62 22 104 16 58-30 96-34"/><circle id="h-dot" r="5"/></svg>
+</div>
+<p class="credit">Photos: <a href="https://commons.wikimedia.org/wiki/Category:Photographs_by_Janusz_Sobolewski" rel="noopener" target="_blank">Janusz Sobolewski</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, edited</p>
+<footer class="foot">
+  <div class="wrap">
+    <p class="logo">DM2GO</p>
+    <div><p>DM2GO is operated by DM2GO LLC, a corporation incorporated under the laws of the State of Florida, United States, which retains ownership of all intellectual property related to the DM2GO LLC software, platform, and brand.</p>
+    <p>DM2GO LLC is a software-as-a-service (SaaS) platform and does not act as a freight broker, motor carrier, dispatcher, or transportation intermediary as defined under 49 U.S.C. § 13102.</p></div>
+    <p class="legal"><a href="https://dm2gonow.com/">Terms of Service</a><a href="https://dm2gonow.com/">Privacy Policy</a><a href="https://dm2gonow.com/">Cookie Policy</a><a href="https://www.youtube.com/@DM2GOApp" target="_blank" rel="noopener">YouTube</a><span>Photos: <a href="https://commons.wikimedia.org/wiki/Category:Photographs_by_Janusz_Sobolewski" rel="noopener" target="_blank">Janusz Sobolewski</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, edited</span><span>© 2026 DM2GO. All rights reserved.</span></p>
+  </div>
+</footer>
+<noscript><style>.copy{opacity:1!important}</style></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
